@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn AI Summarizer",
+  "version": "2.0",
+  "description": "Yapay zeka ile LinkedIn profil sayfasındaki bilgileri özetler.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "*://*.linkedin.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ]
+}

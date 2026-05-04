@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 760px;
+      /* Max popup height in Chrome is 600px. We use 580 to be safe. */
+      max-height: 580px;
+      padding: 16px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      overflow: hidden;
+      /* Prevent scrolling as requested */
+      box-sizing: border-box;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .input-section {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      background: #111827;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      resize: none;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    button {
+      width: 140px;
+      padding: 10px;
+      background: linear-gradient(to right, #3b82f6, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background-color: #111827;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .score-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .circular-chart {
+      display: block;
+      margin: 0 auto;
+      max-width: 100px;
+      max-height: 100px;
+    }
+
+    .circle-bg {
+      fill: none;
+      stroke: #1f2937;
+      stroke-width: 3.5;
+    }
+
+    .circle {
+      fill: none;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      animation: progress 1s ease-out forwards;
+    }
+
+    .percentage {
+      fill: #10b981;
+      font-family: sans-serif;
+      font-size: 0.45em;
+      text-anchor: middle;
+      font-weight: bold;
+    }
+
+    @keyframes progress {
+      0% {
+        stroke-dasharray: 0 100;
+      }
+    }
+
+    .score-label {
+      margin-top: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 1px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-top: 0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar-item {
+      margin-bottom: 12px;
+    }
+
+    .bar-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-label {
+      color: #94a3b8;
+    }
+
+    .bar-value {
+      color: #f8fafc;
+    }
+
+    .bar-track {
+      height: 6px;
+      background-color: #1f2937;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1s ease-out;
+    }
+
+    .bg-green {
+      background-color: #10b981;
+    }
+
+    .bg-cyan {
+      background-color: #06b6d4;
+    }
+
+    .ai-summary {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #94a3b8;
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .lists-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .list-title {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .list-title.strengths {
+      color: #94a3b8;
+    }
+
+    .list-title.risks {
+      color: #94a3b8;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    li::before {
+      content: "•";
+      color: #10b981;
+      font-weight: bold;
+      font-size: 14px;
+      line-height: 14px;
+      margin-top: 1px;
+    }
+
+    .risks li::before {
+      color: #06b6d4;
+    }
+
+    #results {
+      display: none;
+    }
+
+    #loading {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: #94a3b8;
+    }
+
+    .error-msg {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      text-align: center;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Profil Analizi <span class="badge">AI Powered</span></h2>
+
+  <div class="input-section">
+    <textarea id="jobDescription" rows="2"
+      placeholder="Uyum skoru için adayda aranan kriterleri veya pozisyonu yazın (Örn: 5 yıl deneyimli React Developer)"></textarea>
+    <button id="summarizeBtn">Analiz Et</button>
+  </div>
+
+  <div id="loading">
+    <div style="color: #10b981; font-weight: 500; font-size: 14px;">Yapay zeka profili analiz ediyor...</div>
+    <div style="opacity: 0.6; margin-top: 8px; font-size: 11px;">(Bu işlem birkaç saniye sürebilir)</div>
+  </div>
+
+  <div id="results"></div>
+
+  <script src="env.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
